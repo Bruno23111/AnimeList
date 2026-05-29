@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniVerse — Anime Listing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="logo">
+        <div class="logo-dot"></div>
+        <span class="logo-text">AniVerse</span>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#trending" class="nav-link" data-section="trending">Trending</a></li>
+        <li><a href="#seasonal" class="nav-link" data-section="seasonal">Seasonal</a></li>
+        <li><a href="#movies" class="nav-link" data-section="movies">Movies</a></li>
+        <li><a href="#genres" class="nav-link" data-section="genres">Genres</a></li>
+      </ul>
+
+      <div class="navbar-right">
+        <div class="search-wrapper">
+          <input type="text" id="search-input" class="search-input" placeholder="🔍  Search anime..." />
+          <div id="search-results" class="search-dropdown hidden"></div>
+        </div>
+        <button class="btn-signin">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="hero-badge">⭐ TOP RATED</span>
+      <h1 class="hero-title" id="hero-title">Loading...</h1>
+      <p class="hero-desc" id="hero-desc"></p>
+      <p class="hero-meta" id="hero-meta"></p>
+      <div class="hero-actions">
+        <a href="#" id="hero-watch" class="btn-primary" target="_blank" rel="noopener">▶&nbsp;&nbsp;Watch Now</a>
+        <button class="btn-secondary" id="hero-mylist">+ My List</button>
+      </div>
+    </div>
+    <div class="hero-poster">
+      <img id="hero-img" src="" alt="Anime Poster" />
+      <div class="hero-poster-placeholder" id="hero-placeholder">Anime Poster</div>
+    </div>
+
+    <div class="hero-dots" id="hero-dots"></div>
+  </section>
+
+  <!-- TRENDING SECTION -->
+  <section class="section" id="trending">
+    <div class="section-header">
+      <h2 class="section-title">🔥Trending This Season</h2>
+      <a href="#" class="see-all">See All →</a>
+    </div>
+    <div class="cards-scroll" id="trending-cards">
+      <div class="skeleton-row">
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENRES SECTION -->
+  <section class="section" id="genres">
+    <h2 class="section-title">Browse by Genre</h2>
+    <div class="genres-grid">
+      <button class="genre-btn" data-genre-id="1" data-genre="Action">Action</button>
+      <button class="genre-btn" data-genre-id="10" data-genre="Fantasy">Fantasy</button>
+      <button class="genre-btn" data-genre-id="4" data-genre="Comedy">Comedy</button>
+      <button class="genre-btn" data-genre-id="22" data-genre="Romance">Romance</button>
+      <button class="genre-btn" data-genre-id="24" data-genre="Sci-Fi">Sci-Fi</button>
+      <button class="genre-btn" data-genre-id="14" data-genre="Horror">Horror</button>
+    </div>
+
+    <div class="genre-results hidden" id="genre-results">
+      <div class="section-header genre-results-header">
+        <h3 class="section-title" id="genre-results-title"></h3>
+        <button class="see-all close-genre" id="close-genre">✕ Fechar</button>
+      </div>
+      <div class="cards-grid" id="genre-cards"></div>
+    </div>
+  </section>
+
+  <!-- NEW RELEASES SECTION -->
+  <section class="section" id="seasonal">
+    <div class="section-header">
+      <h2 class="section-title">New Releases</h2>
+      <a href="#" class="see-all">See All →</a>
+    </div>
+    <div class="cards-scroll" id="new-releases-cards">
+      <div class="skeleton-row">
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+        <div class="card-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER BANNER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2>🎌&nbsp;&nbsp;Stay Updated with the Latest Anime!</h2>
+        <p>Subscribe for weekly anime picks, news and exclusive content.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="Enter your email..." required />
+        <button type="submit" class="btn-subscribe">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-dot"></div>
+          <span class="logo-text">AniVerse</span>
+        </div>
+        <p class="footer-tagline">Your #1 destination for anime streaming.<br />Watch the best titles in HD, anytime.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#trending">Trending</a></li>
+            <li><a href="#seasonal">New Releases</a></li>
+            <li><a href="#">Top Rated</a></li>
+            <li><a href="#movies">Movies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Genres</h4>
+          <ul>
+            <li><a href="#">Action</a></li>
+            <li><a href="#">Fantasy</a></li>
+            <li><a href="#">Romance</a></li>
+            <li><a href="#">Sci-Fi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 AniVerse. All rights reserved.</p>
+      <p class="footer-social">Twitter &nbsp;•&nbsp; Instagram &nbsp;•&nbsp; Discord &nbsp;•&nbsp; YouTube</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-content">
+        <img class="modal-img" id="modal-img" src="" alt="" />
+        <div class="modal-info">
+          <div class="modal-badges">
+            <span class="hero-badge" id="modal-status"></span>
+            <span class="modal-type" id="modal-type"></span>
+          </div>
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-meta" id="modal-meta"></p>
+          <p class="modal-synopsis" id="modal-synopsis"></p>
+          <div class="modal-genres" id="modal-genres"></div>
+          <a href="#" id="modal-link" class="btn-primary" target="_blank" rel="noopener">▶&nbsp;&nbsp;Ver no MyAnimeList</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
